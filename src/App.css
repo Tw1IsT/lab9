@@ -1,0 +1,362 @@
+.app {
+  width: min(680px, 100% - 32px);
+  margin: 48px auto;
+  padding: 30px;
+  background: var(--bg-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+
+.app-header {
+  margin-bottom: 22px;
+}
+
+.app-header h1 {
+  margin: 0 0 6px;
+  font-size: 1.9rem;
+  letter-spacing: -0.02em;
+}
+
+.app-subtitle {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- Форма добавления ---------- */
+.todo-form-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.todo-form-row {
+  display: flex;
+  gap: 10px;
+}
+
+.todo-input,
+.todo-search-input,
+.todo-edit-input {
+  flex: 1;
+  width: 100%;
+  padding: 12px 14px;
+  color: var(--text);
+  background: #f9fafb;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+.todo-input:focus,
+.todo-search-input:focus,
+.todo-edit-input:focus {
+  outline: none;
+  background: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.todo-input::placeholder,
+.todo-search-input::placeholder {
+  color: #9ca3af;
+}
+
+/* Ошибка валидации: красная рамка и мягкий фон */
+.todo-input.is-invalid,
+.todo-edit-input.is-invalid {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.todo-input.is-invalid:focus,
+.todo-edit-input.is-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+/* Строка под полем: сообщение об ошибке + счётчик символов */
+.todo-form-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 22px;
+  margin-top: 6px;
+  font-size: 0.82rem;
+}
+
+.form-hint {
+  color: var(--text-muted);
+}
+
+.char-counter {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.char-counter.is-near {
+  color: #b45309;
+  font-weight: 600;
+}
+
+.char-counter.is-over {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.form-error {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--danger);
+}
+
+/* ---------- Кнопки ---------- */
+.btn {
+  flex-shrink: 0;
+  padding: 12px 18px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius-sm);
+  transition:
+    background 0.15s ease,
+    transform 0.1s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-small {
+  padding: 8px 12px;
+  font-size: 0.85rem;
+}
+
+.btn-ghost {
+  color: var(--text-muted);
+  background: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* ---------- Поиск ---------- */
+.todo-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.todo-search-field {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+}
+
+.todo-search-input {
+  padding-right: 78px;
+}
+
+/* Убираем нативный крестик type="search": у нас своя кнопка «Очистить» */
+.todo-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search-status {
+  position: absolute;
+  right: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  pointer-events: none;
+}
+
+/* ---------- Фильтры ---------- */
+.todo-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.todo-filters-group {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  background: #f3f4f6;
+  border-radius: var(--radius-sm);
+}
+
+.filter-btn {
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
+}
+
+.filter-btn:hover {
+  color: var(--accent);
+}
+
+.filter-btn.is-active {
+  color: var(--accent);
+  background: var(--bg-elevated);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+
+/* ---------- Список задач ---------- */
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #f9fafb;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.15s ease;
+}
+
+.todo-item:hover {
+  border-color: #c7d2fe;
+}
+
+.todo-item.is-completed .todo-text {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.todo-checkbox {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.todo-text {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.todo-text[title] {
+  cursor: text;
+}
+
+.btn-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+}
+
+.btn-icon:hover {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+/* ---------- Inline-редактирование ---------- */
+.todo-edit {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.todo-edit-actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* ---------- Пустые состояния ---------- */
+.empty-state {
+  margin: 18px 0 0;
+  padding: 22px;
+  color: var(--text-muted);
+  text-align: center;
+  background: #f9fafb;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.empty-state.error-state {
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-color: #fecaca;
+}
+
+@media (max-width: 560px) {
+  .app {
+    margin: 16px auto;
+    padding: 20px;
+  }
+
+  .app-header h1 {
+    font-size: 1.55rem;
+  }
+
+  .todo-form-row {
+    flex-direction: column;
+  }
+
+  .todo-search {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .todo-search-field {
+    width: 100%;
+  }
+
+  .todo-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .todo-filters-group {
+    justify-content: space-between;
+  }
+
+  .filter-btn {
+    flex: 1;
+    padding: 8px 6px;
+  }
+}
